@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 科技口播与演示"
+  short_description: "用真实演示、连续口播和镜头级 QA 制作可信的 AI 科技视频"
+  default_prompt: "Use $evidence-first-ai-video to create or review an evidence-first AI technology talking-head, voiceover, product-demo, or explainer video."

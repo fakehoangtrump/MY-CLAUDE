@@ -1,0 +1,33 @@
+# Production brief
+
+- Topic:
+- Audience:
+- Platform and aspect ratio:
+- Orientation: vertical / horizontal / square
+- Evidence legibility at that orientation:
+- Change canvas/layout instead of destructive crop when:
+- Target duration:
+- One-sentence promise:
+- Viewer takeaway:
+- Audience knowledge floor and terms they do not know:
+- Tone and reference style:
+- Required facts:
+- Required demonstrations:
+- Important limitations or uncertainties:
+- Voice source: user / approved TTS / HeyGen / other
+- Continuous narration master path:
+- Maximum unintended internal pause to flag:
+- Presenter use: full-frame beats / circular PIP / split-screen / hidden during evidence
+- Minimum full-presenter hold: 1.2 seconds unless a motivated montage is documented
+- PIP safe anchors and protected regions:
+- Visual language to avoid: dense card walls / generic black text screens / sticker badges / other
+- Real interfaces/demos that must not be replaced with fabricated UI:
+- Source ranges that may be reused, with reason:
+- SFX policy and loudness relationship to dialogue:
+- Visualize needed: yes / no, because
+- HeyGen presenter needed: yes / no, because
+- Authoring/editing output path:
+- Preview approval required before final render: yes / no
+- Edit map path:
+- Final delivery files:
+- Cleanup boundary:

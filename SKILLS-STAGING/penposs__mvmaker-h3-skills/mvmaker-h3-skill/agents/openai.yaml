@@ -1,0 +1,4 @@
+interface:
+  display_name: "MVMaker H3"
+  short_description: "Direct, submit, validate, and assemble MiniMax H3 MVs"
+  default_prompt: "Use $mvmaker-h3-skill to direct, segment, submit, validate, assemble, and archive my MiniMax H3 music video."
