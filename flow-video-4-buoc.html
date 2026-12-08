@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flow video 4 bước</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17191d;--mut:#646b76;--line:#dde0e6;--gate:#c62828}
+@media(prefers-color-scheme:dark){:root{--bg:#121418;--card:#1b1e24;--ink:#eceef2;--mut:#9aa1ad;--line:#2e333c;--gate:#ff6b6b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,sans-serif;padding:20px}
+h1{margin:0 0 4px;font-size:22px}h2{font-size:16px;margin:28px 0 10px}
+.mut{color:var(--mut)}
+button,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+button{cursor:pointer}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;z-index:2}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(250px,1fr));gap:22px;overflow-x:auto;padding-bottom:8px}
+.col{position:relative}
+.col:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:12px;color:var(--mut)}
+.head{border-radius:10px;padding:10px 12px;color:#fff;font-weight:600;margin-bottom:8px}
+.step{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;padding:8px;margin-bottom:8px}
+.step.gate{border:2px solid var(--gate)}
+.t{font-weight:600}.t,.d{outline:none}.d{white-space:pre-wrap}.d{color:var(--mut);margin:3px 0 6px}
+[contenteditable]:focus{background:rgba(127,127,127,.15)}
+.ctl{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.ctl select{max-width:170px;font-size:12px}.ctl button{font-size:12px;padding:1px 6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.note{width:100%;margin-top:6px;font-size:12px;min-height:28px;resize:vertical}
+.lanes{display:grid;gap:8px}
+.lane{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lane b{width:90px}.chip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:3px 10px}
+.chip.off{opacity:.35;text-decoration:line-through}.chip.g{border-color:var(--gate);color:var(--gate)}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.box ul{margin:6px 0 0;padding-left:18px;outline:none}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:760px}figure{margin:0}figure svg{width:100%;border-radius:8px}table{border-collapse:collapse;font-size:12px;margin-top:10px;min-width:760px;width:100%}td,th{border:1px solid var(--line);padding:5px;text-align:left;vertical-align:top}
+.sk{font-size:12px;margin-bottom:6px}
+#out{width:100%;height:220px;display:none;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>Flow video 4 bước (bản nháp)</h1>
+<div class="mut">Bấm vào chữ để sửa. Chọn model và effort, đổi thứ tự, ghi chú. Xong thì bấm “Sao chép bản chỉnh” rồi dán vào chat.</div>
+<div class="bar">
+<button id="copy">Sao chép bản chỉnh</button><button id="reset">Về bản gốc</button><span id="count" class="ctl"></span>
+</div>
+<textarea id="out"></textarea>
+
+<div id="edit">
+<h2>1. Quy trình</h2>
+<div class="flow" id="flow"></div>
+
+<h2>2. Ba làn xử lý</h2>
+<div class="lanes box" contenteditable>
+<div class="lane"><b>Mới</b><span class="chip">Brief</span>→<span class="chip">Gói ý tưởng đầy đủ</span>→<span class="chip g">Duyệt gói</span>→<span class="chip">V1</span>→<span class="chip g">Duyệt V1</span>→<span class="chip">Hàng loạt</span>→<span class="chip">Lưu</span></div>
+<div class="lane"><b>Biến thể</b><span class="chip">Brief</span>→<span class="chip off">Gói ý tưởng (bỏ)</span>→<span class="chip">V1</span>→<span class="chip g">Duyệt V1</span>→<span class="chip">Hàng loạt</span>→<span class="chip">Lưu</span></div>
+<div class="lane"><b>Sửa nhỏ</b><span class="chip">Brief</span>→<span class="chip">Sửa</span>→<span class="chip g">Duyệt bản sửa</span>→<span class="chip">Lưu</span></div>
+<div class="mut">Làn nào cũng phải duyệt nội dung và policy.</div>
+</div>
+
+<h2>3. Tài liệu chia theo App → Dòng video</h2>
+<div class="mut">Mỗi dự án đọc 3 file: lõi chung, thẻ app, dòng video. Thêm file kỹ thuật của dạng nếu cần.</div>
+<div class="apps" style="margin-top:10px">
+<div class="box"><b>CORE (mọi video)</b><ul contenteditable><li>Flow: bước, cổng, làn, model</li><li>QA: thông số, hình, chữ, âm thanh</li><li>Policy: điều cấm, theo nền tảng, mức độ lỗi</li></ul></div>
+<div class="box"><b>FORMAT (kỹ thuật theo dạng)</b><ul contenteditable><li>Mỗi dạng: thông số, cấu trúc beat, kỹ thuật dựng, template, lỗi thường gặp</li></ul></div>
+<div class="box"><b>APP/G1REC</b><ul contenteditable><li>APP.md</li><li>shorts-gameplay</li><li>gameplay-vo</li><li>roblox-dai</li><li>motion-tinh-nang</li><li>ugc-persona</li><li>tutorial</li></ul></div>
+<div class="box"><b>APP/VOICETAP</b><ul contenteditable><li>APP.md</li><li>bumper</li><li>ke-chuyen-3-tinh-huong</li></ul></div>
+<div class="box"><b>APP/THEMEPIK</b><ul contenteditable><li>APP.md</li><li>bumper</li></ul></div>
+</div>
+
+<div class="apps" style="margin-top:12px">
+<div class="box"><b>APP.md cần có</b><ul contenteditable><li>Sản phẩm, tính năng, link store</li><li>Người xem, thị trường, nỗi đau</li><li>Brand: logo, màu, font, giọng</li><li>Claim được dùng, điều cấm</li><li>Kho asset</li><li>Bảng chọn dòng video</li></ul></div>
+<div class="box"><b>File dòng video cần có</b><ul contenteditable><li>Mục tiêu, khi nào dùng</li><li>Thông số đã dùng</li><li>Cấu trúc, công thức hook</li><li>Skill, template cần nạp</li><li>Lỗi đã gặp, góp ý hay lặp</li><li>Số liệu thật</li></ul></div>
+</div>
+
+<h2>4. Mẫu gói duyệt (1 beat, 1,5 giây)</h2>
+<div class="mut">Minh họa độ chi tiết. Canvas 1080×1920, gốc ở góc trên trái, anchor giữa phần tử, nét đứt là safe-zone.</div>
+<div class="box" style="margin-top:10px"><div class="frames"><figure><svg viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#101828"/><rect x="60" y="220" width="960" height="1400" fill="none" stroke="#667085" stroke-width="4" stroke-dasharray="20 16"/><g transform="translate(540 1400) rotate(0) scale(0.9)"><rect x="-300" y="-300" width="600" height="600" rx="60" fill="#7b3fbf"/><text y="25" font-size="80" fill="#fff" text-anchor="middle">APP UI</text></g><text x="540" y="430" font-size="96" font-weight="700" fill="#fff" text-anchor="middle" opacity="0">Chữ hook</text></svg><figcaption><b>F1</b> · 0 ms · bắt đầu</figcaption></figure><figure><svg viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#101828"/><rect x="60" y="220" width="960" height="1400" fill="none" stroke="#667085" stroke-width="4" stroke-dasharray="20 16"/><g transform="translate(540 1440) rotate(-4) scale(0.9)"><rect x="-300" y="-300" width="600" height="600" rx="60" fill="#7b3fbf"/><text y="25" font-size="80" fill="#fff" text-anchor="middle">APP UI</text></g><text x="540" y="430" font-size="96" font-weight="700" fill="#fff" text-anchor="middle" opacity="0">Chữ hook</text></svg><figcaption><b>F2</b> · 100 ms · lấy đà</figcaption></figure><figure><svg viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#101828"/><rect x="60" y="220" width="960" height="1400" fill="none" stroke="#667085" stroke-width="4" stroke-dasharray="20 16"/><g transform="translate(540 920) rotate(3) scale(1.04)"><rect x="-300" y="-300" width="600" height="600" rx="60" fill="#7b3fbf"/><text y="25" font-size="80" fill="#fff" text-anchor="middle">APP UI</text></g><text x="540" y="430" font-size="96" font-weight="700" fill="#fff" text-anchor="middle" opacity="0.6">Chữ hook</text></svg><figcaption><b>F3</b> · 500 ms · vượt đích</figcaption></figure><figure><svg viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#101828"/><rect x="60" y="220" width="960" height="1400" fill="none" stroke="#667085" stroke-width="4" stroke-dasharray="20 16"/><g transform="translate(540 960) rotate(0) scale(1)"><rect x="-300" y="-300" width="600" height="600" rx="60" fill="#7b3fbf"/><text y="25" font-size="80" fill="#fff" text-anchor="middle">APP UI</text></g><text x="540" y="430" font-size="96" font-weight="700" fill="#fff" text-anchor="middle" opacity="1">Chữ hook</text></svg><figcaption><b>F4</b> · 700 ms · đứng yên</figcaption></figure></div>
+<div style="overflow-x:auto" contenteditable><table><tr><th>ms (60fps)</th><th>Thuộc tính</th><th>Bezier</th><th>Vận tốc, spacing</th><th>Motion blur</th><th>SFX</th></tr><tr><td>0–100 (f0–6)</td><td>y 1400→1440 · xoay 0→−4° · scale 0.90</td><td>(0.45, 0, 0.55, 1) ease in-out</td><td>Lấy đà ngược hướng 40 px; đỉnh ~700 px/s</td><td>Không blur</td><td>—</td></tr><tr><td>100–500 (f6–30)</td><td>y 1440→920 · xoay −4→3° · scale 0.90→1.04</td><td>(0.22, 1, 0.36, 1) ease out</td><td>TB 1300, đỉnh ~5900 px/s ≈ 98 px/frame; vượt đích 40 px</td><td>180°, tối đa ~49 px</td><td>whoosh_01 từ 100 ms, −8 dB</td></tr><tr><td>500–700 (f30–42)</td><td>y 920→960 · xoay 3→0° · scale 1.04→1</td><td>(0.33, 1, 0.68, 1) ease out</td><td>Lắng về đích</td><td>Tắt</td><td>hit_soft 500 ms, −6 dB, trúng beat</td></tr><tr><td>400–700 chữ</td><td>opacity 0→1 · y 470→430 · mỗi từ trễ 80 ms</td><td>(0.16, 1, 0.3, 1)</td><td>Vào sau hình để mắt theo kịp</td><td>Không</td><td>tick mỗi từ, −14 dB</td></tr><tr><td>700–1500 (f42–90)</td><td>scale 1→1.03</td><td>linear (0, 0, 1, 1)</td><td>Trôi nhẹ, không đứng chết</td><td>Không</td><td>—</td></tr></table></div>
+<ul contenteditable><li>Kịch bản: hình “App UI bật lên”, chữ “Chữ hook”, không lời đọc.</li><li>Nhạc nền: 120 BPM (mỗi nhịp 500 ms), vào ở 0 ms, −18 LUFS, hạ 6 dB khi có lời đọc, fade out 300 ms cuối video.</li><li>Lớp từ dưới lên: nền → UI → chữ.</li><li>Cấm: nảy hai lần, chữ ra ngoài safe-zone, nháy sáng.</li></ul></div>
+
+<h2>5. Quy tắc tiết kiệm token và thời gian</h2>
+<div class="box"><ul contenteditable>
+<li>Chỉ đọc tài liệu khi tới bước cần nó.</li>
+<li>Trạng thái dự án nằm trong brief.md.</li>
+<li>Mỗi giai đoạn chạy bằng subagent hoặc phiên mới khi đổi model.</li>
+<li>Script lo việc đo thông số và việc lặp lại.</li>
+<li>Việc không phụ thuộc nhau thì chạy song song.</li>
+</ul></div>
+</div>
+
+<script>
+const MODELS=[["Haiku 5.5","#2e7d32"],["Sonnet 5.5","#1565c0"],["Opus 5.5","#7b3fbf"],["Fable 5.2","#b45309"],["Script","#607d8b"],["Bạn duyệt","#c62828"]];
+const EFFORTS=["Low","Medium","High","XHigh","Max"];
+const MAP=[[0,0],[1,0],[1,1],[2,0],[2,1],[3,1],[4,0],[5,0]];
+const label=s=>MODELS[s.m][0]+(s.m<4?" · "+EFFORTS[s.e]:"");
+const NAMES=["1. Nhận yêu cầu","2. Lên ý tưởng","3. Thực thi","4. Lưu trữ, học hỏi"];
+const COLORS=["#2e7d32","#7b3fbf","#1565c0","#b45309"];
+const S=(t,d,m)=>({t,d,m,e:0,n:"",k:"Không cần"});
+const BASE=[[{"t":"Lập phiếu brief","d":"• App, dòng video\n• Mục tiêu và chỉ số đo (hook rate, CTR, CPI)\n• Người xem, thị trường, ngôn ngữ\n• Nền tảng, khổ, thời lượng, FPS\n• Số video, số biến thể\n• Thông điệp chính, CTA\n• Video tham khảo\n• Asset có sẵn\n• Hạn, trần chi phí gen","m":0,"e":0,"n":"","k":"creative-brief"},{"t":"Hỏi bù một lần","d":"• Mục còn thiếu làm đổi kết quả\n• Lựa chọn gợi ý cho từng câu\n• Giả định cho các mục không hỏi","m":0,"e":0,"n":"","k":"Không cần"},{"t":"Chọn làn","d":"• Làn: Mới, Biến thể, Sửa nhỏ\n• Video gốc (mã, phiên bản)\n• Phần được đổi, phần giữ nguyên","m":0,"e":0,"n":"","k":"Không cần"},{"t":"Nạp đúng tài liệu","d":"• Thẻ app\n• File dòng video\n• File kỹ thuật của dạng\n• Policy nền tảng đích\n• Skill cần nạp","m":0,"e":0,"n":"","k":"Không cần"},{"t":"Tạo thư mục, kiểm asset","d":"• Tên thư mục dự án\n• Logo, font, màu brand\n• Footage, ảnh chụp app\n• Nhạc, SFX, giọng và license\n• Danh sách asset còn thiếu","m":0,"e":0,"n":"","k":"Không cần"}],[{"t":"Đọc bài học cũ","d":"• Hook, style đã thắng\n• Lỗi đã gặp\n• Góp ý hay lặp của bạn\n• Số liệu ads thật","m":0,"e":0,"n":"","k":"Không cần"},{"t":"Research khi cần","d":"• Link tham khảo, ngày đăng\n• Hook 3 giây đầu\n• Cấu trúc, nhịp cắt\n• CTA\n• Điều áp dụng được, điều tránh","m":0,"e":0,"n":"","k":"video-breakdown, apify:apify-ultimate-scraper (tốn phí: báo giá trước)"},{"t":"Concept + kịch bản chữ","d":"• Tên concept, insight, hook, style, lý do chọn\n• Bảng beat: mốc giây, hình, chữ trên màn hình, lời đọc\n• CTA, thời lượng tổng","m":2,"e":0,"n":"","k":"ugc-hooks, video-script"},{"t":"Ảnh Storyboard từng frame","d":"• Mỗi frame một ảnh đúng khổ video\n• Đủ frame đầu, đỉnh chuyển động, kết của mỗi beat\n• Dựng bằng HTML/SVG; gen ảnh AI thì báo giá trước\n• Mã frame, mốc ms, safe-zone, mô tả animation dưới ảnh","m":2,"e":0,"n":"","k":"storyboard-shot-breakdown, frontend-design"},{"t":"Animation Prompt chi tiết","d":"• Mốc ms và số frame, từng phần tử\n• Vị trí x, y, z, anchor, kích thước, scale, độ nghiêng, opacity\n• Cubic-bezier, vận tốc, spacing px/frame\n• Anticipation, overshoot, settle, hold, stagger\n• Motion blur, camera, chuyển cảnh, thứ tự lớp\n• Điều cấm, tiêu chí đạt","m":2,"e":0,"n":"","k":"motion-craft, canonical-motion-moves"},{"t":"SFX + nhạc nền","d":"• SFX: tên file, mốc ms, âm lượng, khớp hành động nào\n• Nhạc: bài, BPM, đoạn cắt, mốc nhịp, fade, duck\n• Lời đọc: giọng, tốc độ, mốc vào ra\n• License từng file","m":2,"e":0,"n":"","k":"sound-design, music-intelligence"},{"t":"Tự duyệt nội dung, policy","d":"• Claim có bằng chứng\n• Bản quyền hình, nhạc, giọng\n• UI giả, nút giả\n• Safe-zone, nháy sáng\n• Mức độ lỗi và cách sửa","m":0,"e":0,"n":"","k":"precheck-content"},{"t":"🛑 Duyệt gói (1 lần)","d":"• Chữ “Duyệt”\n• Concept, kịch bản, storyboard, animation, âm thanh\n• Danh sách sửa theo mã frame","m":5,"e":0,"n":"","k":"Không cần"}],[{"t":"Chốt asset, báo chi phí","d":"• Tên asset, nguồn (có sẵn, code, gen)\n• Công cụ, model gen\n• Số lần gen\n• Chi phí ước tính","m":1,"e":0,"n":"","k":"Không cần"},{"t":"Thử rẻ trước","d":"• Keyframe ảnh tĩnh\n• Mẫu giọng đọc\n• Đoạn nhạc\n• Kết quả chọn, chi phí đã dùng","m":1,"e":0,"n":"","k":"image-gen, text-to-speech (tốn phí: báo giá trước)"},{"t":"Dựng V1","d":"• Storyboard đã duyệt\n• Template, component dùng lại\n• Thông số xuất\n• Mã phiên bản","m":1,"e":0,"n":"","k":"video-motion + hyperframes hoặc remotion-best-practices"},{"t":"QA hai lớp","d":"• Khổ, thời lượng, FPS\n• Âm lượng, đỉnh âm\n• Safe-zone, chữ tràn, khung đen\n• Tấm ghép khung hình\n• Mục chưa kiểm được","m":0,"e":0,"n":"","k":"video-qa, safe-zone-qa"},{"t":"🛑 Duyệt V1","d":"• Mã video, mốc thời gian cần sửa\n• Nội dung sửa\n• Duyệt hay chưa","m":5,"e":0,"n":"","k":"video-review-loop"},{"t":"Dựng hàng loạt","d":"• Bảng biến: hook, chữ, nhạc, CTA\n• Mã từng video\n• Trạng thái, lỗi","m":1,"e":0,"n":"","k":"hook-variations"},{"t":"QA cuối, xuất file","d":"• Kết quả QA từng video\n• Tên file\n• Trang HTML để xem\n• Mục còn thiếu","m":0,"e":0,"n":"","k":"video-delivery-specs, audio-mastering-mixer"}],[{"t":"Ghi nhật ký 5 dòng","d":"• Đã làm gì\n• Điều hiệu quả\n• Lỗi và cách sửa\n• Token, chi phí gen\n• Thời gian","m":0,"e":0,"n":"","k":"Không cần"},{"t":"Cất đồ tái dùng","d":"• Tên, loại\n• Đường dẫn\n• Dùng cho app, dòng nào\n• Cách dùng","m":0,"e":0,"n":"","k":"Không cần"},{"t":"Rút thành quy tắc","d":"• Lỗi, số lần lặp\n• Quy tắc mới\n• Phạm vi (dòng, app, mọi video)\n• File ghi vào","m":0,"e":0,"n":"","k":"Không cần"},{"t":"Gắn số liệu ads thật","d":"• Mã video, hook, style\n• Nền tảng, thời gian chạy, chi tiêu\n• Hook rate, retention, CTR, CPI\n• Kết luận: giữ, sửa, bỏ","m":0,"e":0,"n":"","k":"ab-testing"},{"t":"Dọn quy tắc cũ","d":"• Quy tắc trùng, mâu thuẫn\n• Quy tắc lâu không dùng\n• Đề xuất xóa chờ bạn đồng ý","m":0,"e":0,"n":"","k":"Không cần"},{"t":"Leo thang khi cần","d":"• Vấn đề\n• Các cách đã thử\n• File, khung hình lỗi\n• Kết quả mong muốn","m":2,"e":0,"n":"","k":"systematic-debugging"}]];
+
+const KEY="flow4v5";
+const edit=document.getElementById("edit"),flow=document.getElementById("flow"),original=edit.innerHTML;
+let data=JSON.parse(JSON.stringify(BASE));
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){edit.innerHTML=s.html;data=s.data}}catch(e){}
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({data,html:edit.innerHTML.replace(/<div class="flow" id="flow">[\s\S]*?(?=<h2>2\.)/,'<div class="flow" id="flow"></div>\n')}))}catch(e){}};
+
+function draw(){
+  const f=document.getElementById("flow");f.textContent="";
+  data.forEach((list,i)=>{
+    const col=el("div","col"),head=el("div","head",NAMES[i]);head.style.background=COLORS[i];col.append(head);
+    list.forEach((s,j)=>{
+      const card=el("div","step"+(s.m===5?" gate":""));card.style.setProperty("--c",MODELS[s.m][1]);
+      for(const [k,c] of [["t","t"],["d","d"]]){
+        const x=el("div",c,s[k]);x.contentEditable=true;x.oninput=()=>{s[k]=x.innerText;save()};card.append(x);
+      }
+      const sk=el("div","sk"),sv=el("span",null,s.k);sv.contentEditable=true;sv.oninput=()=>{s.k=sv.innerText;save()};sk.append(el("b",null,"Skill: "),sv);card.append(sk);
+      const ctl=el("div","ctl"),sel=el("select");
+      MODELS.forEach((m,k)=>sel.add(new Option(m[0],k,false,k===s.m)));
+      sel.onchange=()=>{s.m=+sel.value;save();draw()};
+      const btn=(label,title,fn)=>{const b=el("button",null,label);b.title=title;b.onclick=()=>{fn();save();draw()};return b};
+      const eff=el("select");eff.title="Effort";
+      EFFORTS.forEach((x,k)=>eff.add(new Option("Effort: "+x,k,false,k===s.e)));
+      eff.onchange=()=>{s.e=+eff.value;save();draw()};
+      eff.hidden=s.m>3;
+      ctl.append(sel,eff,
+        btn("↑","Lên",()=>{if(j)[list[j-1],list[j]]=[list[j],list[j-1]]}),
+        btn("↓","Xuống",()=>{if(j<list.length-1)[list[j+1],list[j]]=[list[j],list[j+1]]}),
+        btn("✕","Xóa bước",()=>list.splice(j,1)));
+      const note=el("textarea","note");note.placeholder="Ghi chú của bạn…";note.value=s.n;note.oninput=()=>{s.n=note.value;save()};
+      card.append(ctl,note);col.append(card);
+    });
+    const add=el("button",null,"+ Thêm bước");add.onclick=()=>{list.push(S("Bước mới","Mô tả",1));save();draw()};
+    col.append(add);f.append(col);
+  });
+  const c=document.getElementById("count");c.textContent="";
+  MODELS.forEach((m,k)=>{
+    const n=data.flat().filter(s=>s.m===k).length;if(!n)return;
+    const w=el("span","chip",m[0]+": "+n),d=el("span","dot");d.style.background=m[1];d.style.marginRight="5px";w.prepend(d);c.append(w);
+  });
+}
+
+document.getElementById("copy").onclick=async e=>{
+  let t="# Flow bản chỉnh\n";
+  data.forEach((list,i)=>{t+="\n## "+NAMES[i]+"\n";list.forEach((s,j)=>{t+=`${j+1}. ${s.t} [${label(s)}]:\n   ${s.d.replace(/\n/g,"\n   ")}\n   Skill: ${s.k}${s.n?"\n   GHI CHÚ: "+s.n:""}\n`})});
+  [...edit.children].forEach(n=>{if(n.id!=="flow"&&n.innerText!==undefined&&!/^1\./.test(n.innerText))t+="\n"+n.innerText});
+  const out=document.getElementById("out");out.value=t;out.style.display="block";out.select();
+  try{await navigator.clipboard.writeText(t);e.target.textContent="Đã sao chép"}catch(x){e.target.textContent="Chọn ô bên dưới, bấm Cmd+C"}
+};
+document.getElementById("reset").onclick=()=>{
+  if(!confirm("Xóa mọi chỉnh sửa và về bản gốc?"))return;
+  try{localStorage.removeItem(KEY)}catch(e){}
+  edit.innerHTML=original;data=JSON.parse(JSON.stringify(BASE));draw();
+};
+edit.addEventListener("input",save);
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# G1-02 tính năng, trải nghiệm app
+Nguồn: https://app.notion.com/p/41de51c8943b81f6805ef0438251e620?pvs=204 · lấy 2026-11-27
+
+## Một app quay màn hình 8 năm tuổi, thay tên để làm lại thương hiệu
+
+Trên Google Play chỉ có một app mang tên G1REC, với package <code>com.vtool.screenrecorder.screenrecording.videoeditor</code>. Mô tả tiếng Việt ghi rõ: "Bắt đầu từ năm 2025, eRecorder sẽ chính thức được đổi tên thành G1REC". App thuộc danh mục Xem và sửa video, miễn phí, có quảng cáo và in-app purchase **từ 20.000 ₫ đến 1.300.000 ₫ mỗi mục**, yêu cầu Android 9 trở lên. Eco Mobile còn có nhiều app vệ tinh như Compress Video, Voice Recorder, Teleprompter và Photo Video Maker, nên có sẵn hệ sinh thái để cross-promo.
+
+Các số liệu không khớp nhau và cần nói rõ khi báo cáo nội bộ. Play hiển thị **10M+** lượt tải, còn AppGoblin ghi **30,1M** và onboarding trong app tự nhận "30M+ Trusted Users" (<code>SS/05_onboarding4.png</code>). Điểm đánh giá dao động từ **4,3 đến 4,6** tùy storefront và nguồn. Nếu dùng con số "30M+" trong quảng cáo, cần đối chiếu với số liệu nội bộ để tránh vi phạm chính sách quảng cáo về tuyên bố không kiểm chứng được. **\[Suy luận\]**
+
+### Bộ tính năng: đủ "combo" của một app quay màn hình và chỉnh video mini
+
+Theo mô tả trên store ([Play EN](https://play.google.com/store/apps/details?id=com.vtool.screenrecorder.screenrecording.videoeditor&hl=en&gl=US)) và kiểm tra thực tế, app có ba nhóm tính năng. **Nhóm quay** gồm: độ phân giải từ 240p đến 1080p, 60FPS, bitrate 12Mbps, âm thanh nội bộ (Android 10+), micro hoặc cả hai, facecam di chuyển và đổi cỡ được, cọ vẽ khi quay, đếm ngược, tạm dừng và tiếp tục, xoay ngang, nút nổi và tùy chọn ẩn nút nổi khi quay. **Nhóm hậu kỳ** gồm: Trim, Crop, thêm nhạc, Voice Changer và xuất video tối đa 2K (trả phí). **Hộp công cụ** gồm 8 mục: Edit, Voice Recorder, Voice Changer, Trim, Video to GIF, Crop, Video to MP3 và Compress (<code>SS/27_tab_tools.png</code>). Bản miễn phí **không có watermark** (<code>SS/26_post_export_screen.png</code>).
+
+## Trải nghiệm thực tế trên máy ảo: quay mượt, nhưng mỗi bước đều có lớp kiếm tiền
+
+App được cài bản 3.8.1 trên máy ảo Android 14 (Pixel 6). Máy ảo không đăng nhập Google, nên **không xem được giá thật**. Quảng cáo hiển thị dạng "Test Ad", và máy ảo không hỗ trợ xuất 1080p. Kết quả dưới đây là quan sát trực tiếp **\[Xác minh\]**, trừ những chỗ ghi "APK".
+
+**Onboarding** gồm 4 slide mang hình ảnh game thủ và creator (<code>SS/02</code>–<code>SS/05</code>). Ngay sau đó là **paywall toàn màn hình** "Upgrade to Best Video Quality", với các lợi ích Remove Ads, chất lượng cao và "24/24 support", cùng nút thoát nhỏ "Or try limited version" (<code>SS/06_paywall_onboarding.png</code>). Thoát paywall xong, người dùng gặp ngay **một quảng cáo interstitial** trước khi vào màn hình chính (<code>SS/07</code>). Nghĩa là trong phiên đầu tiên, người dùng phải chọn trả tiền hoặc xem quảng cáo trước khi thấy được giá trị nào của app.
+
+**Luồng quay** cần khoảng **6 màn hình hoặc hộp thoại trước khi bắt đầu quay**: chọn nguồn âm, chọn chất lượng High/Medium/Low kèm link "Record with The highest quality", cấp quyền micro, cảnh báo âm thanh hệ thống, xác nhận MediaProjection của Android, rồi đếm ngược. Trong lúc quay, nút nổi hiện bộ đếm giờ, và **banner quảng cáo vẫn nằm ở màn hình chính** (<code>SS/14_recording.png</code>). Dừng quay là app tự mở trình chỉnh sửa. Ở đây có một điểm gây khó chịu lớn: **mặc định xuất 480P dù trước đó đã chọn "High"**. Thanh trượt độ phân giải chỉ cho 480P và 720P miễn phí, còn **1080P và 2K gắn kim cương PRO** (<code>SS/17_resolution_dropdown.png</code>).
+
+**Voice Changer** có 8 hiệu ứng: Normal, Baby, Man, Old man, Girl, Monster, Funny và Chipmunk. Tất cả trừ Normal đều là PRO (<code>SS/20_voice_changer.png</code>). Người dùng được nghe thử và áp dụng thoải mái, nhưng **bị chặn ở bước Export** bằng bottom sheet "Upgrade to Unlock Pro Features". Đây là cơ chế "cho thử, chặn ở bước lưu". Xuất một clip 28 giây ở 480P mất khoảng 15 giây, dung lượng giảm từ 5,12 MB xuống 982 KB. Xuất xong lại có **interstitial**, sau đó đến màn "Video Saved" với nút chính "Share to Youtube" và một native video ad lớn.
+
+**Mô hình kiếm tiền** có ít nhất 3 kiểu paywall khác nhau. Paywall mở từ nút PRO **hiển thị tiếng Nhật trên máy cài tiếng Anh** (<code>SS/45_pro_paywall.png</code>), nhiều khả năng là lỗi remote config hoặc locale. Paywall này còn ghi "watermark off" là quyền lợi PRO, mâu thuẫn với việc bản free vốn không có watermark. Mã sản phẩm trong APK cho thấy có gói **tuần (tên SKU chứa "9.99", có và không có trial), năm, trọn đời, gói sale 50% và 70% qua push notification, SKU riêng cho Nhật**, cùng bộ asset paywall Giáng sinh. Mức "9,99 USD/tuần" là **\[Suy luận từ tên SKU\]** và chưa được xác minh. Các event <code>IAPDlg_*_Reward</code> cho thấy người dùng có thể **xem rewarded ad để mở khóa một lần** 1080p, nút nổi tùy biến và tính năng ẩn cửa sổ lưu (APK). Toàn bộ quảng cáo chạy qua AdMob: app-open, interstitial, banner và native.
+
+**Quyền truy cập** được xin đúng lúc cần, kèm màn giải thích trước với câu "G1REC values your privacy and commits not to collect or share your personal data to any third parties". Tuy vậy, manifest có khai báo AD\_ID và Topics API. Đây là một điểm dễ bị đối thủ hoặc người dùng chất vấn về niềm tin. **\[Suy luận\]**

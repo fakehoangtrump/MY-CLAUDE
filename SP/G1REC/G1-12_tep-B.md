@@ -1,0 +1,10 @@
+# G1-12 tệp B: Game thủ Việt Nam
+Nguồn: https://app.notion.com/p/41de51c8943b81f6805ef0438251e620?pvs=204 · lấy 2026-11-27
+
+Quy ước, thứ tự ưu tiên: xem G1-11.
+
+### Tệp B: Game thủ Việt Nam (MOBA, Free Fire, game 3D) quay highlight cho TikTok/Facebook
+
+**Nhân khẩu học:** nam 13–24 tuổi, học sinh, sinh viên hoặc mới đi làm, dùng Android tầm trung, nhạy cảm về giá. **Bối cảnh sử dụng:** quay pha highlight Liên Quân, Free Fire, PUBG hoặc Minecraft để đăng TikTok, Facebook Reels hoặc kênh YouTube nhỏ. **JTBD:** "Khi có pha xử lý đỉnh, tôi muốn có clip mượt, có tiếng game, cắt nhanh, đăng ngay để khoe." **Điểm đau:** "đang quay thì nó tắt hoài"; "k nghe đc âm thanh của game"; "ko vào quay đc 1 số game"; "nhiều quảng cáo"; máy nóng, máy kêu; thiếu 120 fps. **Mong muốn:** cụm "Không logo, có tiếng trong, không lag" **\[Suy luận từ diễn đàn VN\]** ([Tinhte](https://tinhte.vn/threads/android-az-screen-recorder-app-quay-man-hinh-khong-can-root-mien-phi.2662778/)). **Nỗi sợ:** tụt FPS ngay lúc giao tranh; video không có tiếng. **Yếu tố kích hoạt mua và rào cản:** khi kênh bắt đầu có người xem ("tôi đã đườc 1000sub khi sử dụng"). Rào cản là đã có trình quay sẵn trong máy và tính năng quay trong game, cùng thói quen tìm bản MOD APK. **Ngôn ngữ thật:** "không lag khi quay video chơi game 3D như cái Quay màn hình trên điện thoại"; "Khá hay, ko tốn fps"; "app này ngon ghê quay đc mà ko mất tiền"; "quay phim rất mượt".
+
+**Hướng creative.** Hook: "Quay màn hình có sẵn làm tụt FPS? Thử cái này", "Pha 1 vs 5 này suýt mất vì quên bật quay 😱", "Không logo – có tiếng game – không lag". Thông điệp chính: _Quay game không tụt FPS, có tiếng game rõ, không dính logo._ Định dạng: video chia đôi màn hình so FPS giữa trình quay có sẵn và G1REC (chỉ dùng khi có số đo thật). UGC dạng streamer nói "anh em hỏi app quay gì đây". Static nền tối kiểu gaming với 3 icon "No logo / Internal audio / 60FPS". Screenshot store bản VN: "Quay Liên Quân, Free Fire mượt 60FPS" (tránh dùng tài sản thương hiệu của nhà phát hành game).
